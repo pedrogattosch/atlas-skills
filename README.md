@@ -29,7 +29,7 @@ atlas-issue (opcional) → atlas-start → atlas-spec (opcional) → atlas-imple
 1. Quando a tarefa ainda não tiver issue, abrir uma com `/atlas-issue "descrição da issue"`. A skill mostra a issue e só a cria depois do ok no chat.
 2. No repositório principal, rodar `/atlas-start "descrição da tarefa"`, ou `/atlas-start #<número da issue>` quando houver issue, com a descrição opcional como complemento. Com issue, a skill lê a issue no GitLab ou no GitHub e a usa como base do plano. A skill cria a branch, a worktree e o `PLAN.md`, sem mostrar o plano no chat, copia os arquivos `.env` não versionados e instala as dependências do projeto na worktree. Sem issue, a branch é `<tipo>/<slug>` e a worktree fica em `../<repo>-<slug>`; com issue, a branch é `<tipo>/<número da issue>-<slug>` e a worktree fica em `../<repo>-<número da issue>`.
 3. Revisar o `PLAN.md` e ajustar o que for preciso direto no arquivo. No trabalho, copiar o conteúdo para a issue.
-4. Abrir uma nova sessão na worktree: `cd <pasta da worktree> && claude`.
+4. Abrir uma nova sessão na worktree: `cd <pasta da worktree> && claude`. No Orquestra, rodar o `/atlas-start` no terminal maestro: a skill abre o terminal da worktree, ligado por seta, e pede ao agente dele que mostre o `PLAN.md`; a revisão do passo 3 e os passos seguintes acontecem nesse terminal.
 5. Quando a entrega precisar de requisitos documentados, pedir um spec com `atlas-spec`.
 6. Pedir a implementação. Acionar o `atlas-implement` vale como aprovação do `PLAN.md`; ele segue a versão atual do arquivo e o spec.
 7. Pedir uma revisão das mudanças com `atlas-review` e corrigir os achados P0 e P1 antes de seguir.

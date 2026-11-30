@@ -29,8 +29,8 @@ Consultar as fontes necessárias nesta ordem:
 - Quando houver issue, usar título, descrição e comentários dela como necessidade da tarefa; a descrição passada no comando complementa a issue e prevalece em caso de divergência. Não alterar, comentar ou fechar a issue.
 - Nomear a branch como `<tipo>/<slug>`, ou `<tipo>/<número da issue>-<slug>` quando houver issue, com tipo `feat`, `fix`, `refactor`, `perf`, `docs`, `test`, `build`, `ci`, `chore` ou `style` e slug em kebab-case, sem acentos, com até cerca de 40 caracteres.
 - Criar a worktree em uma pasta irmã do repositório: `../<repo>-<slug>`, ou `../<repo>-<número da issue>` quando houver issue, onde `<repo>` é o nome da pasta do repositório principal.
-- Não mostrar o plano no chat nem esperar aprovação. O usuário revisa e ajusta o `PLAN.md` diretamente; rodar o `atlas-implement` vale como aprovação.
-- Nunca versionar `PLAN.md`.
+- Não mostrar o plano no chat nem esperar aprovação. Dentro do Orquestra, o plano é mostrado no terminal da worktree (passo 10). O usuário revisa e ajusta o `PLAN.md` diretamente ou pelo agente desse terminal; rodar o `atlas-implement` vale como aprovação.
+- Nunca versionar `PLAN.md`; ele fica fora do `git status` para não aparecer entre os arquivos alterados.
 - Copiar para a worktree, sem pedir confirmação, os arquivos de ambiente não versionados do repositório principal (`.env`, `.env.*` e equivalentes, em qualquer pasta), exceto os modelos versionados como `.env.example`. Não sobrescrever um arquivo que já exista na worktree. Não copiar outros arquivos não versionados, como dados, planilhas, chaves ou builds.
 - Instalar na worktree, sem pedir confirmação, as dependências necessárias para rodar e testar o projeto, conforme os arquivos de dependências versionados.
 
@@ -82,7 +82,10 @@ Nenhuma decisão pendente.
    - listar os arquivos de ambiente ignorados com `git status --short --ignored` no repositório principal e copiá-los para o mesmo caminho na worktree;
    - instalar as dependências de cada pasta que tiver arquivo de dependências versionado, usando o lockfile quando existir: `npm ci` (`package-lock.json`), `pnpm install --frozen-lockfile`, `yarn install --frozen-lockfile`, `python3 -m venv .venv` seguido de `.venv/bin/pip install -r requirements.txt` ou `.venv/bin/pip install -e .` (`pyproject.toml`), `poetry install`, `uv sync`, `bundle install`, `composer install` ou `go mod download`. Quando o `README.md` indicar outro comando de preparação, segui-lo;
    - rodar instalações independentes em paralelo. Se alguma falhar, informar o erro na saída e seguir, sem desfazer a worktree.
-10. Encerrar com o formato da saída.
+10. Se a variável `ORQUESTRA_TERMINAL_ID` existir, a skill está num terminal do Orquestra; entregar o plano ao terminal da worktree:
+   - rodar `orquestra-status`; se nenhum terminal da sessão estiver na branch nova, abrir um com `orquestra-abrir --pasta <pasta da worktree> --nome <branch>`. No Linux e no macOS, o `git worktree add` do passo 7 costuma já ter aberto esse terminal; no Windows, quem abre é sempre o `orquestra-abrir`;
+   - rodar `orquestra-esperar <branch> --max 180`. Se o terminal ficar parado, rodar `orquestra-enviar <branch> "Mostre o PLAN.md na íntegra, sem resumir nem comentar."`. Se ele precisar do usuário ou o tempo esgotar, não enviar nada e registrar na saída.
+11. Encerrar com o formato da saída.
 
 ## Formato da saída
 
@@ -91,4 +94,4 @@ Nenhuma decisão pendente.
 - Worktree: `<caminho da worktree>`
 ```
 
-Acrescentar uma linha com o erro de cada instalação que falhou, se houver.
+No Orquestra, acrescentar uma linha `- Terminal: <branch>` ou o motivo de o plano não ter sido enviado. Acrescentar uma linha com o erro de cada instalação que falhou, se houver.
