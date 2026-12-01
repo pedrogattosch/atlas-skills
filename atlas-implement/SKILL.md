@@ -29,6 +29,7 @@ Antes de executar, consultar as fontes necessárias nesta ordem:
 - Usar comentários somente para detalhes técnicos não óbvios; não comentar código autoexplicativo, assinaturas, parâmetros, regras, decisões, tipos ou retornos já evidentes.
 - Criar ou ajustar testes quando a mudança introduzir ou alterar comportamento observável, regra de negócio, validação, tratamento de erro, caso limite ou corrigir falha sem cobertura, desde que não haja cobertura adequada e exista infraestrutura disponível.
 - Não criar testes para mudanças puramente estruturais, de texto, rótulo, configuração ou constante sem regra associada.
+- Ao subir o servidor local, subir o backend e o frontend, conforme o `README.md`, e nunca só um deles. Antes, conferir se as portas estão livres e encerrar processos antigos presos nelas.
 - Em documentação .md, manter cada parágrafo em uma linha, sem hard wrap, preservando idioma, títulos, nomes, organização e conteúdo de blocos de código.
 - Usar informações do repositório quando necessárias para compreender a entrega e preservar mudanças não relacionadas do usuário.
 - Não incluir em stage, commitar, enviar alterações, abrir pull request ou atualizar issue. Os commits são feitos pelo `/atlas-commit` e a publicação pelo `/atlas-mr` (GitLab) ou `/atlas-pr` (GitHub).
